@@ -97,6 +97,7 @@ def page(path, title, desc, body, ld, share, here=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/hub.css">
+<script src="/count.js" defer></script>
 {f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""}
 </head>
 <body>
