@@ -13,6 +13,12 @@ The hub at https://mikeynma.github.io/: a front page with two doors, the ZX Spec
 
 Run `build.py` as well after publishing a game's page with new pages in it, so the sitemap has them.
 
+## What every game and demo page has
+
+- **The link back**, above its header: `<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/next/">&larr; All ZX Spectrum Next games and demos</a></div></div>` (or `spectrum/`, "All classic Spectrum games and demos"); its style is the `.hubbar` lines at the end of any game's `site.css`.
+- **The visitor counter**: `<script src="/count.js" defer></script>` in its head. `count.js` here is the one place that sets it up (GoatCounter, no cookies): it does nothing until its `CODE` is filled in, and it counts downloads too.
+- **Its own address**: `<link rel="canonical" href="https://mikeynma.github.io/NAME/">`.
+
 ## The rest
 
 - `hub.css`: the look of every page here. The page's words (the doors, "How to play them", titles and descriptions for search) are in `build.py`.
