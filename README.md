@@ -1,9 +1,21 @@
-# Games for the ZX Spectrum Next
+# Games for the ZX Spectrum
 
-The hub page at https://mikeynma.github.io/: a card for each game and demo, linking to its own page. Hand-written. Four sections (the owner's choice, 2026-11-20), each with a jump link at the top: **Next games**, **Next demos and labs**, **Spectrum games** (the original 48K and 128K), **Spectrum demos and labs**. A new card goes in its section, newest live ones first, coming-soon ones after, with a tags line under its logo (`<p class="tags">Next &middot; Game</p>`, or `48K &middot; 128K`, `Demo`/`Demos`) and its status badge. "How to play them" has a part for each machine.
+The hub at https://mikeynma.github.io/: a front page with two doors, the ZX Spectrum Next (`/next/`) and the classic Spectrum (`/spectrum/`), each listing its games and then its demos (the owner's choice, 2026-12-21). Every game and demo has its own page in its own repo; the hub only links to them.
 
-The original Spectrum's sites (Borders & Loaders, the Spectrum Sound Lab, Shardstorm, INKWRIGHT, PRISM) are generated in the ZX Spectrum repository's `sitegen/`. Their cards take their picture and logo from those sites, so they stay current when the sites are published.
+**Never edit the `.html` files, `robots.txt` or `sitemap.xml`: `build.py` writes them.**
 
-`favicon-32.png` and `apple-touch-icon.png` are the hub's own icon, a pixel joystick: `python3 icon.py` redraws them.
+## Adding or changing a card
 
-`share.png` is the picture a shared link shows (Facebook, WhatsApp): `python3 share.py` redraws it from the games' own shots. Rerun it when the games on the card change.
+1. Edit `catalogue.json`. Each entry has `name`, `path` (its page, under the hub), `machine` (`next` or `spectrum`), `kind` (`game` or `demo`), `status` (`out`, `test` for a free test build, `soon`), `added` (the date it went up: the three latest show on the front page), `needs` (the machine or memory), `shot` (a picture in its own site, 5:4 if possible, with the game's name in it), `alt` (what the picture shows), `text` (two sentences) and maybe `go` (the link's words). Cards show in the file's order.
+2. `python3 build.py` writes the pages, the 404 page, `robots.txt` and `sitemap.xml` (every page of every site, dated from the `*-site` checkouts beside this one, so pull those first).
+3. `python3 share.py` if the pictures on a share card changed (the games on each are listed at its top); look at the result.
+4. Commit and push `main`: GitHub publishes it.
+
+Run `build.py` as well after publishing a game's page with new pages in it, so the sitemap has them.
+
+## The rest
+
+- `hub.css`: the look of every page here. The page's words (the doors, "How to play them", titles and descriptions for search) are in `build.py`.
+- The classic Spectrum's sites are generated in the ZX Spectrum repository's `sitegen/`; the Next's in each game's `site/`.
+- `icon.py` draws `favicon-32.png` and `apple-touch-icon.png`, a pixel joystick.
+- `privacy.html` is the laptop backup app's policy, not a game's: keep it where it is.

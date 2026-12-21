@@ -1,265 +1,70 @@
 <!doctype html>
+<!-- written by build.py from catalogue.json: edit those, not this -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Games for the ZX Spectrum Next and the original Spectrum</title>
-<meta name="description" content="Free games and demos for the ZX Spectrum Next and the original 48K and 128K Spectrum, written from scratch in Z80 assembly: a wizard battle, a roguelike, a robot-takeover game, a party RPG, a rock shooter, and a space trader on the way.">
-<meta property="og:title" content="Games for the ZX Spectrum Next and the original Spectrum">
-<meta property="og:description" content="Free games and demos for the ZX Spectrum Next and the original Spectrum, written from scratch in Z80 assembly.">
+<title>Free games for the ZX Spectrum Next and classic Spectrum</title>
+<meta name="description" content="Free games and demos for the ZX Spectrum Next and the original 48K and 128K Spectrum, written from scratch in Z80 assembly. Pick your machine and play.">
+<link rel="canonical" href="https://mikeynma.github.io/">
+<meta property="og:title" content="Free games for the ZX Spectrum Next and classic Spectrum">
+<meta property="og:description" content="Free games and demos for the ZX Spectrum Next and the original 48K and 128K Spectrum, written from scratch in Z80 assembly. Pick your machine and play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mikeynma.github.io/">
 <meta property="og:image" content="https://mikeynma.github.io/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Affairs of Wizards, Down and Back Again, Quazadroid, The Unsung and Stargosy: games for the ZX Spectrum Next">
+<meta property="og:image:alt" content="Titles from the games for the ZX Spectrum Next and the classic Spectrum">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mikeynma.github.io/share.png">
-<link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-@font-face { font-family: Geist; src: url(fonts/geist-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Geist; src: url(fonts/geist-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-/* the same zinc dark theme as the games' own pages */
-:root {
-  color-scheme: dark;
-  --bg: #09090b;
-  --card: #111113;
-  --border: #27272a;
-  --fg: #fafafa;
-  --muted: #a1a1aa;
-  --primary: #c4b5fd;
-  --primary-fg: #1e1033;
-  --ring: #a78bfa;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-img { max-width: 100%; height: auto; }
-:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
-.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-header { padding: 64px 0 32px; }
-.eyebrow { font: 600 0.75rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--primary); margin: 0 0 12px; }
-h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; }
-.lead { color: var(--muted); font-size: 1.15rem; max-width: 46rem; margin: 0; }
-.games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding-bottom: 48px; }
-.game { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.game:hover { border-color: #3f3f46; transform: translateY(-2px); }
-.shot { aspect-ratio: 5 / 4; width: 100%; object-fit: cover; image-rendering: pixelated; background: #000; display: block; }
-.body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; }
-.logo { height: 40px; width: auto; max-width: 100%; object-fit: contain; object-position: left; image-rendering: pixelated; }
-.game h2 { font-size: 1.1rem; margin: 0; letter-spacing: -0.01em; }
-.game p { color: var(--muted); margin: 0; }
-.meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 6px; }
-.badge { display: inline-block; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
-.badge.free { color: var(--primary); border-color: #4c1d95; }
-.go { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.jump a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: var(--fg); background: var(--card); }
-.jump a:hover { border-color: var(--primary); color: var(--primary); }
-header.machine { padding: 24px 0 4px; border-top: 1px solid var(--border); }
-.machine h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
-.how { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 48px; }
-.how h2 { font-size: 1.1rem; margin: 0 0 8px; }
-.how h3 { font-size: 1rem; margin: 16px 0 4px; }
-h3.kind { font: 600 0.8rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 20px 0 14px; scroll-margin-top: 16px; }
-.tags { font: 600 0.7rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0; }
-.how p { color: var(--muted); margin: 0 0 8px; }
-.how p:last-child { margin: 0; }
-code { font: 0.85em var(--mono); background: #18181b; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; padding: 24px 0 40px; }
-@media (max-width: 700px) { header { padding-top: 40px; } .games { grid-template-columns: 1fr; } }
-</style>
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Games for the Spectrum", "url": "https://mikeynma.github.io/", "inLanguage": "en-GB"}</script>
 </head>
 <body>
-<main class="wrap">
-<header>
-<p class="eyebrow">ZX Spectrum Next &middot; ZX Spectrum 48K and 128K</p>
-<h1>Games for the Spectrum</h1>
-<p class="lead">Free games and demos for the ZX Spectrum Next and the original 48K and 128K Spectrum, written from scratch in Z80 assembly and played around the family table. Pick one to see more and download it.</p>
-<nav class="jump" aria-label="On this page"><a href="#next-games">Next games</a><a href="#next-demos">Next demos</a><a href="#spectrum-games">Spectrum games</a><a href="#spectrum-demos">Spectrum demos</a><a href="#how">How to play</a></nav>
-</header>
-<header class="machine">
-<p class="eyebrow">ZX Spectrum Next</p>
-<h2>For the Next</h2>
-</header>
-<h3 class="kind" id="next-games">Games</h3>
-<section class="games" aria-label="Games for the Next">
-<a class="game" href="affairs-of-wizards/">
-      <img class="shot" src="affairs-of-wizards/shots/title-card.png" width="640" height="512" alt="The Affairs of Wizards: the title over a starfield arena of wizards and their creatures">
-      <div class="body">
-        <img class="logo" src="affairs-of-wizards/logo.svg" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>The Affairs of Wizards</h2>
-        <p>Two to eight wizards, a book of spells each, and creatures that may not be real at all. Summon, bluff and be the last wizard standing.</p>
-        <div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="down-and-back-again/">
-      <img class="shot" src="down-and-back-again/shots/hero.png" width="640" height="512" alt="Down and Back Again: a dungeon level with the hero and monsters">
-      <div class="body">
-        <img class="logo" src="down-and-back-again/logo.svg" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>Down and Back Again</h2>
-        <p>Go down. Grab the Sunstone. Get back! A roguelike: deep into the dungeon for the treasure, then the long climb home.</p>
-        <div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="hex-appeal/">
-      <img class="shot" src="hex-appeal/shots/title.png" width="640" height="512" alt="Hex Appeal: the title, a frog in an apprentice's hat before a crooked tower under a red sun">
-      <div class="body">
-        <img class="logo" src="hex-appeal/logo-hub.png" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>Hex Appeal</h2>
-        <p>An apprentice brewed a potion to make himself irresistible and got one word wrong. Now he's a frog at the bottom of a very old, very dark dungeon, and the only way out is up.</p>
-        <div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="quazadroid/">
-      <img class="shot" src="quazadroid/shots/title.png" width="640" height="512" alt="Quazadroid: the chrome title over the station, a gas giant and the stars">
-      <div class="body">
-        <img class="logo" src="quazadroid/logo-hub.png" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>Quazadroid</h2>
-        <p>A runaway space station, its robots gone rogue. You're a tiny repair drone: rewire a robot's circuits to take it over, then fight your way down to the reactor.</p>
-        <div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="the-unsung/">
-      <img class="shot" src="the-unsung/shots/title-card.png" width="640" height="512" alt="The Unsung: the gilded title over a cobbled street, for the ZX Spectrum Next">
-      <div class="body">
-        <img class="logo" src="the-unsung/logo.webp" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>The Unsung</h2>
-        <p>Someone is stealing the songs of Mardle-on-Wend. A first-person party RPG with a bard at its head: five acts, three endings. Version 1.0 is out.</p>
-        <div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="difficult-third-album/">
-      <img class="shot" src="difficult-third-album/shots/title.png" width="640" height="512" alt="Difficult Third Album: the title over a painting of a white van at a lit stage door on a wet night, the gear unloaded beside it">
-      <div class="body">
-        <img class="logo" src="difficult-third-album/logo-hub.png" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>Difficult Third Album</h2>
-        <p>Three albums, then the legacy. Steer a band through today's music business, week by week, from rehearsals to the difficult third album, with songs that really play on the Next's Raspberry Pi.</p>
-        <div class="meta"><span class="badge free">Free test build</span><span class="go">See the game &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="stargosy/">
-      <img class="shot" src="stargosy/shots/title-card.png" width="640" height="512" alt="Stargosy: brass letters over a space station, ships and a red planet, a space trader for the ZX Spectrum Next">
-      <div class="body">
-        <img class="logo" src="stargosy/logo-hub.png" alt="">
-<p class="tags">Next &middot; Game</p>
-        <h2>Stargosy</h2>
-        <p>One small ship, a galaxy of 256 stars, and a living to make. Fly, fight, dock and trade in solid, shaded 3D.</p>
-        <div class="meta"><span class="badge">Coming soon</span><span class="go">See the plans &rarr;</span></div>
-      </div>
-    </a>
-</section>
-<h3 class="kind" id="next-demos">Demos and labs</h3>
-<section class="games" aria-label="Demos for the Next">
-<a class="game" href="next-sound-lab/">
-      <img class="shot" src="next-sound-lab/shots/climax-logo.png" width="640" height="512" alt="Next Sound Lab: the chrome SOUNDS LAB logo over copper bars, with dozens of shiny bobs, an oscilloscope and a rainbow scroller">
-      <div class="body">
-        <img class="logo" src="next-sound-lab/logo-hub.png" style="height:38px" alt="">
-<p class="tags">Next &middot; Demo</p>
-        <h2>Next Sound Lab</h2>
-        <p>Sampled music on the Next: eight voices mixed in Z80N and played by the Copper, one byte a scan line, with the DMA on two more DACs. An 80-bar song of our own under a 90s-style demo of copper bars, a plasma and a tunnel. A recording to play, the demo to watch and download, and how it works.</p>
-        <div class="meta"><span class="badge free">Demo, free</span><span class="go">Listen &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="next-sound-lab/demos/carrier-wave/">
-      <img class="shot" src="next-sound-lab/demos/carrier-wave/shots/p7-contact.png" width="640" height="512" alt="Carrier Wave: a glowing wireframe bloom of light in neon vectors on black">
-      <div class="body">
-<p class="tags">Next &middot; Demo</p>
-        <h2>Carrier Wave</h2>
-        <p>A signal from deep space, in eight parts of neon wireframe vectors at 50 frames a second. Every sound device the Next has plays at once: three AY chips, four DACs, the DMA, the Copper and a NextPi on strings. In one moment the music itself draws the ship on an oscilloscope. The demo to watch and download, and how it was made, with the code.</p>
-        <div class="meta"><span class="badge free">Demo, free</span><span class="go">Watch &rarr;</span></div>
-      </div>
-    </a>
-</section>
-<header class="machine">
-<p class="eyebrow">ZX Spectrum 48K and 128K</p>
-<h2>For the original Spectrum</h2>
-</header>
-<h3 class="kind" id="spectrum-games">Games</h3>
-<section class="games" aria-label="Games for the original Spectrum">
-<a class="game" href="shardstorm/">
-<img class="shot" src="shardstorm/shots/the-border/checkerboard.png" width="704" height="576" alt="Shardstorm: WAVE 2 in big yellow letters on a black playfield, a blue and cyan checkerboard filling the whole border">
-<div class="body">
-<img class="logo" src="shardstorm/logo-hub.png" style="height:38px" alt="">
-<p class="tags">48K &middot; 128K &middot; Game</p>
-<h2>Shardstorm</h2>
-<p>Turn, thrust and fire round a black playfield while the border does the showing off: a ticker, bars to the music, a set piece between waves, and a saucer that hunts you. Its tape lets you play a small Shardstorm while the game loads.</p>
-<div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap"><a class="home" href="/">Games for the Spectrum</a><nav aria-label="Machines"><a href="/next/">ZX Spectrum Next</a><a href="/spectrum/">Classic Spectrum</a></nav></div></header>
+<main class="wrap" id="main">
+<div class="intro">
+<h1>Which Spectrum are you playing on?</h1>
+<p class="lead">Free games and demos for the ZX Spectrum Next and the original 48K and 128K, written from scratch in Z80 assembly. No Spectrum? Both have free emulators for a computer.</p>
 </div>
+<div class="doors">
+<a class="door" id="next-games" href="/next/">
+<div class="mosaic"><img src="/hex-appeal/shots/title.png" width="640" height="512" alt=""><img src="/quazadroid/shots/title.png" width="640" height="512" alt=""><img src="/affairs-of-wizards/shots/title-card.png" width="640" height="512" alt=""><img src="/down-and-back-again/shots/hero.png" width="640" height="512" alt=""></div>
+<div class="body"><h2>ZX Spectrum Next</h2><p>The modern Spectrum: faster, far more colours and sound, with games on an SD card.</p>
+<div class="count"><span class="kind game">7 games</span><span class="kind demo">2 demos</span></div>
+<span class="go">ZX Spectrum Next games and demos &rarr;</span></div>
 </a>
-<a class="game" href="inkwright/">
-<img class="shot" src="inkwright/shots/the-game/title.png" width="608" height="480" alt="INKWRIGHT: the title in many colours, A TALE OF EIGHT INKS and a menu, inside rainbow bars rolling down the border">
-<div class="body">
-<img class="logo" src="inkwright/logo-hub.png" style="height:38px" alt="">
-<p class="tags">128K &middot; Game</p>
-<h2>INKWRIGHT</h2>
-<p>The Grey King has drunk the colour from the Vale. An RPG about an hour long: win back the inks, which are your spells and your keys, and paint the world back, room by room. Its tape plays the title tune while it loads.</p>
-<div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
+<a class="door" id="spectrum-games" href="/spectrum/">
+<div class="mosaic"><img src="/inkwright/shots/the-game/title.png" width="640" height="512" alt=""><img src="/shardstorm/shots/the-tape/loading.png" width="640" height="512" alt=""><img src="/pilot-tone/shots/the-game/loading.png" width="640" height="512" alt=""><img src="/prism/shots/demo/scroller.png" width="640" height="512" alt=""></div>
+<div class="body"><h2>Classic Spectrum</h2><p>The 1980s originals, 48K and 128K. Games and demos on tape, for a real machine or an emulator.</p>
+<div class="count"><span class="kind game">3 games</span><span class="kind demo">3 demos</span></div>
+<span class="go">Classic Spectrum games and demos &rarr;</span></div>
+</a>
 </div>
+<section class="list" id="newest"><h2>Newest</h2>
+<div class="cards">
+<a class="card" href="/hex-appeal/">
+<div class="pic"><img src="/hex-appeal/shots/title.png" width="640" height="512" alt="The title: a frog in an apprentice&#x27;s hat before a crooked tower under a red sun" loading="lazy" decoding="async"></div>
+<div class="body"><span class="kind game">game</span><h3>Hex Appeal</h3><p>An apprentice brewed a potion to make himself irresistible and got one word wrong. Now he&#x27;s a frog at the bottom of a very dark dungeon, and the only way out is up.</p><p class="facts"><b>Free download</b> &middot; ZX Spectrum Next</p><span class="go">See the game &rarr;</span></div>
 </a>
-<a class="game" href="pilot-tone/">
-<img class="shot" src="pilot-tone/shots/the-game/loading.png" width="608" height="480" alt="PILOT TONE: the name in cyan and yellow above a white cassette labelled GAME BY LAWSYAL, between red and cyan stripes and blue and yellow ones">
-<div class="body">
-<img class="logo" src="pilot-tone/logo-hub.png" style="height:38px" alt="">
-<p class="tags">48K &middot; 128K &middot; Game</p>
-<h2>PILOT TONE</h2>
-<p>You are the pilot tone, a reel racing along a cassette tape. One button jumps: clear the glitches, ride the splices, and on the 128K ride the carrier through a corridor shaped like a wave. With a level editor.</p>
-<div class="meta"><span class="badge free">Free download</span><span class="go">See the game &rarr;</span></div>
+<a class="card" href="/quazadroid/">
+<div class="pic"><img src="/quazadroid/shots/title.png" width="640" height="512" alt="The chrome title over the station, a gas giant and the stars" loading="lazy" decoding="async"></div>
+<div class="body"><span class="kind game">game</span><h3>Quazadroid</h3><p>A runaway space station, its robots gone rogue. You&#x27;re a tiny repair drone: rewire a robot&#x27;s circuits to take it over, then fight your way down to the reactor.</p><p class="facts"><b>Free download</b> &middot; ZX Spectrum Next</p><span class="go">See the game &rarr;</span></div>
+</a>
+<a class="card" href="/prism/">
+<div class="pic"><img src="/prism/shots/demo/scroller.png" width="640" height="512" alt="Big striped letters scrolling through a framed window, the stripes carrying on into the border" loading="lazy" decoding="async"></div>
+<div class="body"><span class="kind demo">demo</span><h3>PRISM</h3><p>A colour on every pixel line, a full-screen plasma in colours the Spectrum doesn&#x27;t have, and a solid prism under a rainbow. With the code.</p><p class="facts"><b>Free</b> &middot; Classic Spectrum</p><span class="go">See the demo &rarr;</span></div>
+</a>
 </div>
-</a>
-</section>
-<h3 class="kind" id="spectrum-demos">Demos and labs</h3>
-<section class="games" aria-label="Demos for the original Spectrum">
-<a class="game" href="prism/">
-      <img class="shot" src="prism/shots/demo/scroller.png" width="704" height="576" alt="PRISM: big letters in horizontal stripes of colour scrolling through a framed window, the stripes carrying on into the border, with copper bars above">
-      <div class="body">
-        <img class="logo" src="prism/logo-hub.png" style="height:38px" alt="">
-<p class="tags">128K &middot; Demo</p>
-        <h2>PRISM</h2>
-        <p>A colour on every pixel line, a full-screen plasma in colours the Spectrum doesn't have, and a solid prism under a rainbow. With how each trick is done, the code, and free routines for your own demos.</p>
-        <div class="meta"><span class="badge free">Demo, free</span><span class="go">See the demo &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="borders-and-loaders/">
-      <img class="shot" src="borders-and-loaders/shots/shardstorm-pulse/loading.png" width="704" height="576" alt="Borders and Loaders: a loading screen with big blocky letters scrolling in the top border and a VU meter in the bottom border">
-      <div class="body">
-        <img class="logo" src="borders-and-loaders/logo-hub.png" style="height:38px" alt="">
-<p class="tags">48K &middot; 128K &middot; Demos</p>
-        <h2>Borders &amp; Loaders</h2>
-        <p>Border effects and custom tape loaders: music, scrolling text and a VU meter in the border while a game loads, rainbow bars and horizons off the edge of the TV. Tapes to load, and how each one works.</p>
-        <div class="meta"><span class="badge free">Demos, free</span><span class="go">See the demos &rarr;</span></div>
-      </div>
-    </a>
-<a class="game" href="spectrum-sound-lab/">
-      <img class="shot" src="spectrum-sound-lab/shots/star-tip-2026/playing.png" width="704" height="576" alt="Spectrum Sound Lab: a Spectrum screen headed STAR TIP 2026, credits to Tim Follin, and a border of short coloured lines, one colour for each of six voices">
-      <div class="body">
-        <img class="logo" src="spectrum-sound-lab/logo-hub.png" style="height:38px" alt="">
-<p class="tags">48K &middot; 128K &middot; Demos</p>
-        <h2>Spectrum Sound Lab</h2>
-        <p>Music on the beeper and the AY: six voices at once from the 48K's one-bit speaker, with envelopes, echo and a chorused bass, and Tim Follin's 1987 tune arranged for it. Recordings to play, tapes to load, and how it works.</p>
-        <div class="meta"><span class="badge free">Demos, free</span><span class="go">Listen &rarr;</span></div>
-      </div>
-    </a>
-</section>
-<section class="how" id="how">
-<h2>How to play them</h2>
-<h3>On the Next</h3>
-<p>Each game is a <code>.nex</code> file (Hex Appeal comes in a folder with the files it reads beside it: copy the whole folder). On a ZX Spectrum Next, copy it to your SD card, pick it in the Browser and press ENTER. On a computer, open it in the CSpect emulator.</p>
-<h3>On the original Spectrum</h3>
-<p>Each game and demo comes as tapes: <code>.tzx</code> and <code>.tap</code> files, a 48K one and a 128K one where they differ. Open them in an emulator such as ZX Spin, Fuse or Retro Virtual Machine, or play the <code>.tzx</code> into a real Spectrum from a TZX player. Many of them load with our own tape loaders, which need the tape played in real time: switch off instant and fast loading. Each page says which file is which.</p>
-<p>They're free, and always will be.</p>
 </section>
 </main>
-<footer>
-<div class="wrap">Made in the UK for the ZX Spectrum Next and the original ZX Spectrum.</div>
-</footer>
+<footer><div class="wrap">
+<nav class="cols" aria-label="Every game and demo"><div><h2>Games for the Next</h2><ul><li><a href="/affairs-of-wizards/">The Affairs of Wizards</a></li><li><a href="/down-and-back-again/">Down and Back Again</a></li><li><a href="/hex-appeal/">Hex Appeal</a></li><li><a href="/quazadroid/">Quazadroid</a></li><li><a href="/the-unsung/">The Unsung</a></li><li><a href="/difficult-third-album/">Difficult Third Album</a></li><li><a href="/stargosy/">Stargosy</a></li></ul></div><div><h2>Demos for the Next</h2><ul><li><a href="/next-sound-lab/">Next Sound Lab</a></li><li><a href="/next-sound-lab/demos/carrier-wave/">Carrier Wave</a></li></ul></div><div><h2>Games for the classic Spectrum</h2><ul><li><a href="/shardstorm/">Shardstorm</a></li><li><a href="/inkwright/">INKWRIGHT</a></li><li><a href="/pilot-tone/">PILOT TONE</a></li></ul></div><div><h2>Demos for the classic Spectrum</h2><ul><li><a href="/prism/">PRISM</a></li><li><a href="/borders-and-loaders/">Borders &amp; Loaders</a></li><li><a href="/spectrum-sound-lab/">Spectrum Sound Lab</a></li></ul></div></nav>
+<p class="made">All free, and always will be. Made in the UK.</p>
+</div></footer>
 </body>
 </html>
