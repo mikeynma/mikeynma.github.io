@@ -24,4 +24,5 @@ Run `build.py` as well after publishing a game's page with new pages in it, so t
 - `hub.css`: the look of every page here. The page's words (the doors, "How to play them", titles and descriptions for search) are in `build.py`.
 - The classic Spectrum's sites are generated in the ZX Spectrum repository's `sitegen/`; the Next's in each game's `site/`.
 - `icon.py` draws `favicon-32.png` and `apple-touch-icon.png`, a pixel joystick.
+- `google0d1e4d931ededf28.html` proves to Google Search Console that the site is the owner's (22 December 2026): never remove it, or the site stops being verified.
 - `privacy.html` is the laptop backup app's policy, not a game's: keep it where it is.
