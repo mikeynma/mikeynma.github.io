@@ -2,7 +2,7 @@
 // only place to set it up, change it or turn it off). GoatCounter: no cookies.
 // CODE is the first part of the counter's address, CODE.goatcounter.com. Empty: nothing is loaded.
 (function () {
-  var CODE = '';
+  var CODE = 'mikeynma';
   if (!CODE || location.hostname !== 'mikeynma.github.io') return;
   // Count downloads too, as "download: the file's name".
   document.querySelectorAll('a[href]').forEach(function (a) {
