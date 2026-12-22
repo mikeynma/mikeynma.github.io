@@ -171,7 +171,7 @@ def section(k):
 <h1>{m["h1"]}</h1>
 <p class="lead">{m["lead"]}</p>
 </div>
-<section class="list" id="games" style="padding-top:0"><h2>Games <small>{len(games)} to play</small></h2>
+<section class="list" id="games" style="padding-top:0"><h2>Games <small>{sum(g["status"] != "soon" for g in games)} to play</small></h2>
 {cards(games, first=True)}
 </section>
 <section class="list" id="demos"><h2>Demos <small>{len(demos)} to watch</small></h2>

@@ -20,6 +20,18 @@
  {"name": "Stargosy", "path": "stargosy/", "machine": "next", "kind": "game", "status": "test", "added": "2026-10-29", "needs": "1MB or 2MB",
   "shot": "stargosy/shots/title-card.png", "alt": "Brass letters over a space station, ships and a red planet",
   "text": "One small ship, a galaxy of 256 stars, and a living to make. Fly, fight, dock and trade in solid, shaded 3D. It's early: lots more is still to come."},
+ {
+  "name": "Lay of the Land",
+  "path": "lay-of-the-land/",
+  "machine": "next",
+  "kind": "game",
+  "status": "soon",
+  "added": "2026-12-22",
+  "needs": "1MB or 2MB, mouse",
+  "shot": "lay-of-the-land/shots/title.png",
+  "alt": "The title over a block of country cut out of the world, a volcano at its back",
+  "text": "Four gods share one island and you're one of them. Shape the land, keep the faith, and be the last god anybody believes in."
+ },
  {"name": "Next Sound Lab", "path": "next-sound-lab/", "machine": "next", "kind": "demo", "status": "out", "added": "2026-11-13", "needs": "1MB or 2MB", "go": "Watch and listen",
   "shot": "next-sound-lab/shots/climax-logo.png", "alt": "The chrome SOUNDS LAB logo over copper bars, with shiny bobs, an oscilloscope and a rainbow scroller",
   "text": "Eight voices of sampled music, played by the Copper one byte a scan line, under a 90s-style demo of copper bars, a plasma and a tunnel."},
