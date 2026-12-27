@@ -24,6 +24,8 @@ SITES = Path(os.environ.get("NEXT_GAMES", Path.home() / "www/next-games"))
 URL = "https://mikeynma.github.io/"
 ALL = json.loads((HERE / "catalogue.json").read_text())
 e = html.escape
+ADDRESS = "".join(f"&#{ord(c)};" for c in "mikeynma@gmail.com")      # (as character codes: the simplest spam harvesters don't read them)
+FEEDBACK = "".join(f"&#{ord(c)};" for c in "mailto:") + ADDRESS
 
 MACHINES = {
     "next": dict(
@@ -108,6 +110,7 @@ def page(path, title, desc, body, ld, share, here=""):
 </main>
 <footer><div class="wrap">
 <nav class="cols" aria-label="Every game and demo">{cols}</nav>
+<p class="made">Found a bug, or want to tell us what you think? <a href="{FEEDBACK}?subject=Spectrum%20games%20feedback">Email {ADDRESS}</a></p>
 <p class="made">All free, and always will be. Made in the UK.</p>
 </div></footer>
 </body>
