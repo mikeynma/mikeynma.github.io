@@ -12,7 +12,7 @@
   "shot": "quazadroid/shots/title.png", "alt": "The chrome title over the station, a gas giant and the stars",
   "text": "A runaway space station, its robots gone rogue. You're a tiny repair drone: rewire a robot's circuits to take it over, then fight your way down to the reactor."},
  {"name": "The Unsung", "path": "the-unsung/", "machine": "next", "kind": "game", "status": "out", "added": "2026-11-20", "needs": "1MB or 2MB",
-  "shot": "the-unsung/shots/title-card.png", "alt": "The gilded title over a cobbled street",
+  "shot": "the-unsung/shots/title-card.png", "alt": "The title in pen and ink on a strip of vellum, over a cobbled street",
   "text": "Someone is stealing the songs of Mardle-on-Wend. A first-person party RPG with a bard at its head: five acts, three endings."},
  {"name": "Difficult Third Album", "path": "difficult-third-album/", "machine": "next", "kind": "game", "status": "test", "added": "2026-12-12", "needs": "2MB, Pi for sound",
   "shot": "difficult-third-album/shots/title.png", "alt": "The title over a painting of a white van at a lit stage door on a wet night",
