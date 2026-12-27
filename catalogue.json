@@ -32,6 +32,10 @@
   "alt": "The title over a block of country cut out of the world, a volcano at its back",
   "text": "Four gods share one island and you're one of them. Shape the land, keep the faith, and be the last god anybody believes in."
  },
+ {"name": "QUAVER", "path": "quaver-next/", "machine": "next", "kind": "game", "status": "soon", "added": "2026-12-27", "needs": "1MB or 2MB",
+  "go": "See it, and play the first level", "shot": "quaver-next/shots/title.png",
+  "alt": "The title, its letters a drum, horns, a metronome, flutes, piano keys and a harp, over a pencil drawing of a meadow",
+  "text": "Somebody has caged the music, and the colours went with it. Free the band and paint a pencil world back in, one instrument at a time. The first level is free to play now."},
  {"name": "Next Sound Lab", "path": "next-sound-lab/", "machine": "next", "kind": "demo", "status": "out", "added": "2026-11-13", "needs": "1MB or 2MB", "go": "Watch and listen",
   "shot": "next-sound-lab/shots/climax-logo.png", "alt": "The chrome SOUNDS LAB logo over copper bars, with shiny bobs, an oscilloscope and a rainbow scroller",
   "text": "Eight voices of sampled music, played by the Copper one byte a scan line, under a 90s-style demo of copper bars, a plasma and a tunnel."},
